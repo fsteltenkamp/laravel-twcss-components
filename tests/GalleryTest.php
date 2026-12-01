@@ -648,6 +648,25 @@ request id 7f3a9c</x-slot:details>
     <x-fltc::dropdown.item href="#">Settings</x-fltc::dropdown.item>
     <x-fltc::dropdown.item href="#">Sign out</x-fltc::dropdown.item>
 </x-fltc::dropdown></div>'],
+                ['row actions in a table (the table wrapper scrolls; the menu must not be clipped, last row flips upward)', '<x-fltc::table color="base">
+    <x-fltc::table.head><x-fltc::table.row><x-fltc::table.cell as="th">Document</x-fltc::table.cell><x-fltc::table.cell as="th" class="text-right">Actions</x-fltc::table.cell></x-fltc::table.row></x-fltc::table.head>
+    @foreach ([\'Purchase agreement\', \'Land charge\', \'Power of attorney\'] as $doc)
+        <x-fltc::table.row>
+            <x-fltc::table.cell>{{ $doc }}</x-fltc::table.cell>
+            <x-fltc::table.cell class="text-right">
+                <x-fltc::dropdown color="base" align="right">
+                    <x-slot:trigger><x-fltc::button color="primary" height="xs" icon="dots-three" iconPosition="after">Actions</x-fltc::button></x-slot:trigger>
+                    <x-fltc::dropdown.item icon="microsoft-word-logo">Edit in Word</x-fltc::dropdown.item>
+                    <x-fltc::dropdown.item icon="download">Download</x-fltc::dropdown.item>
+                    <x-fltc::dropdown.item icon="upload">Upload</x-fltc::dropdown.item>
+                    <x-fltc::dropdown.item icon="gear">Properties</x-fltc::dropdown.item>
+                    <x-fltc::separator class="my-1" />
+                    <x-fltc::dropdown.item icon="trash" color="danger">Delete</x-fltc::dropdown.item>
+                </x-fltc::dropdown>
+            </x-fltc::table.cell>
+        </x-fltc::table.row>
+    @endforeach
+</x-fltc::table>'],
             ],
             'Drawer' => [
                 ['right-edge tabs (the Menu tab on the left edge is the gallery\'s own contents drawer)', '<x-fltc::drawer name="gallery-wiki" side="right" title="Wiki" label="Wiki" icon="book-open" color="base" offset="5rem" pinnable>

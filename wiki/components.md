@@ -437,6 +437,12 @@ trigger — row actions, a user menu, a "more" button. Unlike `nav.navbar.dropdo
 tied to the navbar. Requires Alpine. Closes on an item click, a click outside and Escape;
 Arrow Down from the trigger opens it and Arrow Up/Down move between items.
 
+The menu is `position: fixed` and placed against the trigger when it opens and on scroll or
+resize, so it is not clipped by scrolling or `overflow-hidden` ancestors — row actions in an
+`x-fltc::table`/`data-table` work in every row. It stays in the DOM where it is declared
+(`data-theme`/`data-skin` regions apply), flips to the other side when there is not enough
+room and is kept inside the viewport.
+
 ```blade
 <x-fltc::dropdown align="right">
     <x-slot:trigger>
@@ -453,7 +459,8 @@ Arrow Down from the trigger opens it and Arrow Up/Down move between items.
 `x-fltc::dropdown` props:
 - `color`: role or palette (default: base) — menu surface; inherited by the items
 - `align`: `left` (default) or `right` — which trigger edge the menu lines up with
-- `position`: `bottom` (default) or `top` (opens upward)
+- `position`: `bottom` (default) or `top` (opens upward); the preferred side, it flips when there
+  is no room
 - `width`: `sm` (10rem), `md` (14rem, default), `lg` (18rem), `auto` (fits the content, at
   least the trigger's width)
 

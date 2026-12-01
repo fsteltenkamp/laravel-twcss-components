@@ -2,7 +2,39 @@
     x-data="{
         open: false,
         toggle() { this.open ? this.close() : this.show() },
-        show() { this.open = true },
+        show() {
+            this.open = true;
+            this.$nextTick(() => this.place());
+        },
+        // Fixed coordinates next to the trigger: not clipped by overflow ancestors (tables).
+        // Flips to the other side without room, stays inside the viewport, and corrects for
+        // an ancestor that makes itself the containing block (transform, filter, e.g. a drawer).
+        place() {
+            if (! this.open) return;
+            const menu = this.$refs.menu;
+            const t = this.$refs.trigger.getBoundingClientRect();
+            const gap = 4;
+            if (@js($width) === 'auto') menu.style.minWidth = t.width + 'px';
+            const w = menu.offsetWidth;
+            const h = menu.offsetHeight;
+            const below = window.innerHeight - t.bottom - gap;
+            const above = t.top - gap;
+            const up = @js($position) === 'top' ? (above >= h || above > below) : (below < h && above > below);
+            let left = @js($align) === 'right' ? t.right - w : t.left;
+            left = Math.max(gap, Math.min(left, window.innerWidth - w - gap));
+            const top = up ? t.top - h - gap : t.bottom + gap;
+            // Where 0/0 lands (normally the viewport corner), measured without the enter
+            // transition and its scale, which would otherwise skew the reading.
+            const st = menu.style;
+            const saved = [st.transition, st.scale, st.translate, st.transform];
+            st.transition = st.scale = st.translate = st.transform = 'none';
+            st.left = '0px';
+            st.top = '0px';
+            const origin = menu.getBoundingClientRect();
+            [st.transition, st.scale, st.translate, st.transform] = saved;
+            st.left = (left - origin.left) + 'px';
+            st.top = (top - origin.top) + 'px';
+        },
         close(focusTrigger = false) {
             if (! this.open) return;
             this.open = false;
@@ -16,6 +48,8 @@
         },
     }"
     x-on:keydown.escape.window="close(true)"
+    x-on:scroll.window.capture.passive="place()"
+    x-on:resize.window="place()"
     x-on:click.outside="close()"
     {{ $attributes->class([$classList]) }}
 >

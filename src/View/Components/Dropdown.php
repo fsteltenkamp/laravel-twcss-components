@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\View as ViewFacade;
 /**
  * A menu that opens from any trigger (Alpine). Items are x-fltc::dropdown.item and
  * inherit this theme. Unlike nav.navbar.dropdown it is not tied to the navbar.
+ *
+ * The menu is position: fixed and placed against the trigger when it opens (and on
+ * scroll/resize), so scrolling or overflow-hidden ancestors such as a table wrapper
+ * cannot clip it. It stays in the DOM where it is declared, so data-theme/data-skin
+ * regions still apply, and flips to the other side when there is no room.
  */
 class Dropdown extends Component
 {
@@ -23,29 +28,28 @@ class Dropdown extends Component
         public string $position = 'bottom',
         public string $width = 'md',
     ) {
-        $alignMap = [
-            'left'  => 'left-0 origin-top-left',
-            'right' => 'right-0 origin-top-right',
+        // Only the transform origin; the coordinates are set by the view's place().
+        $originMap = [
+            'bottom' => ['left' => 'origin-top-left', 'right' => 'origin-top-right'],
+            'top'    => ['left' => 'origin-bottom-left', 'right' => 'origin-bottom-right'],
         ];
 
-        $positionMap = [
-            'bottom' => 'top-full mt-1',
-            'top'    => 'bottom-full mb-1',
-        ];
-
+        // auto: as wide as the content, at least the trigger (min-width set in place())
         $widthMap = [
             'sm'   => 'w-40',
             'md'   => 'w-56',
             'lg'   => 'w-72',
-            'auto' => 'w-max min-w-full',
+            'auto' => 'w-max',
         ];
+
+        $this->align = isset($originMap['bottom'][$align]) ? $align : 'left';
+        $this->position = isset($originMap[$position]) ? $position : 'bottom';
 
         $this->classList = 'relative inline-block text-left';
 
         $this->menuClasses = trim(implode(' ', [
-            'absolute z-30 overflow-hidden rounded-lg border p-1.5 focus:outline-none',
-            $alignMap[$align] ?? $alignMap['left'],
-            $positionMap[$position] ?? $positionMap['bottom'],
+            'fixed z-50 overflow-hidden rounded-lg border p-1.5 focus:outline-none',
+            $originMap[$this->position][$this->align],
             $widthMap[$width] ?? $widthMap['md'],
             SidebarTheme::menu($color),
         ]));
