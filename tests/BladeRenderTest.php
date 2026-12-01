@@ -1646,6 +1646,40 @@ it('renders a list with linked, highlighted and muted rows and meta/aside slots'
         ->not->toContain('rounded-lg border')->toContain('fltc-list-inset');
 });
 
+it('renders a tree from dotted data with copy text per leaf', function () {
+    \Illuminate\Support\Facades\View::share('errors', new \Illuminate\Support\ViewErrorBag);
+    $html = Blade::render('<x-fltc::tree :data="$data" dotted copy-prefix="${" copy-suffix="}" search :expand="1" color="primary" />', [
+        'data' => ['zws.kfr.1.addr.sVorname' => 'Anna', 'zws.kfr.1.addr.sNachname' => 'Muster', 'akte.nummer' => '1/26'],
+    ]);
+
+    expect($html)
+        ->toContain('fltc-tree')
+        ->toContain('role="tree"')
+        ->toContain('fltc-tree-search')
+        ->toContain('wire:key="fltc-tree-')
+        ->toContain('${zws.kfr.1.addr.sVorname}')
+        ->toContain('Anna');
+});
+
+it('turns dotted keys into a nested tree and keeps a value that is also a branch', function () {
+    $tree = \Fsteltenkamp\TwcssComponents\View\Components\Tree::undot(['a.b' => 1, 'a' => 'x', 'a.c.d' => 2]);
+
+    expect($tree)->toBe(['a' => ['b' => 1, '' => 'x', 'c' => ['d' => 2]]]);
+});
+
+it('flattens explicit tree items depth first', function () {
+    $tree = new \Fsteltenkamp\TwcssComponents\View\Components\Tree(items: [
+        ['label' => 'Käufer', 'hint' => 'wiederholend', 'children' => [['label' => 'sVorname', 'copy' => '${p.addr.sVorname}']]],
+        ['label' => 'Datum', 'value' => '01.12.2026'],
+    ]);
+
+    expect(array_column($tree->nodes, 'i'))->toBe(['0', '0.0', '1'])
+        ->and(array_column($tree->nodes, 'd'))->toBe([0, 1, 0])
+        ->and($tree->nodes[0]['n'])->toBe(1)
+        ->and($tree->nodes[1]['c'])->toBe('${p.addr.sVorname}')
+        ->and($tree->nodes[2]['v'])->toBe('01.12.2026');
+});
+
 it('renders a disclosure that persists and renders its content lazily', function () {
     $html = Blade::render('<x-fltc::disclosure summary="Log" persist="update-log" lazy color="primary"><pre>lines</pre></x-fltc::disclosure>');
 

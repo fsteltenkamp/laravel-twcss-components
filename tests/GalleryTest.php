@@ -468,6 +468,10 @@ request id 7f3a9c</x-slot:details>
             'Disclosure' => [
                 ['bordered and plain', '<div class="max-w-xl space-y-3"><x-fltc::disclosure summary="Update log" color="base" persist="gallery-log"><pre class="text-xs">10:02 pulled 3 files\n10:03 cleared caches</pre><x-slot:aside><x-fltc::badge color="success">ok</x-fltc::badge></x-slot:aside></x-fltc::disclosure><x-fltc::disclosure summary="Advanced options" variant="plain" color="base">Hidden until opened.</x-fltc::disclosure></div>'],
             ],
+            'Tree' => [
+                ['dotted data with search and copy', '<x-fltc::tree color="base" class="max-w-xl" search :expand="1" max-height="20rem" dotted copy-prefix="${" copy-suffix="}" :data="[\'akte.nummer\' => \'12/26\', \'akte.kurzbez\' => \'Müller ./. Schmidt\', \'zws.kfr.1.addr.sVorname\' => \'Anna\', \'zws.kfr.1.addr.sNachname\' => \'Müller\', \'zws.kfr.2.addr.sVorname\' => \'Bernd\', \'zws.kfr.2.addr.sNachname\' => \'Müller\', \'kp.preis\' => \'350000\', \'kp.dtff\' => \'\']" />'],
+                ['explicit items with hints', '<x-fltc::tree color="primary" class="max-w-xl" :items="[[\'label\' => \'Käufer\', \'hint\' => \'repeating\', \'copy\' => \'?{foreach p in zws.kfr}\', \'children\' => [[\'label\' => \'First name\', \'copy\' => \'${p.addr.sVorname}\'], [\'label\' => \'Last name\', \'copy\' => \'${p.addr.sNachname}\']]], [\'label\' => \'Today\', \'value\' => \'01.12.2026\', \'copy\' => \'${datum.heute.kurz}\']]" />'],
+            ],
             'Description list' => [
                 ['grid with numbers and a total', '<x-fltc::description-list color="base" class="max-w-sm" :items="[\'Customer\' => \'Müller GmbH\', [\'Email\', \'info@mueller.example\', \'envelope\']]">
     <x-fltc::description-list.item label="Net" numeric>1,000.00 €</x-fltc::description-list.item>

@@ -612,6 +612,7 @@ Use for stacked expandable sections, sortable checklists, and grouped form/recor
 Components:
 - `x-fltc::list` + `x-fltc::list.item`
 - `x-fltc::disclosure`
+- `x-fltc::tree`
 - `x-fltc::description-list` + `x-fltc::description-list.item`
 - `x-fltc::avatar`
 - `x-fltc::thread` + `x-fltc::thread.message` + `x-fltc::thread.event`
@@ -648,6 +649,28 @@ a stack trace, "more options". Works without JavaScript; for several sections us
 - `lazy`: render the content only when first opened
 - `variant`: `bordered` (default) or `plain`
 - Slot `aside`: at the end of the summary row (a badge)
+
+**Tree** (`x-fltc::tree`): a collapsible tree of nested values — configuration, variables in dot
+notation, a JSON document. The rows render on the client from one flat node list, so a tree with
+thousands of leaves only costs DOM for the open branches.
+- `items`: nodes with `label`, `value`, `hint` (small grey text), `copy` (text a copy button puts on
+  the clipboard) and `children`
+- `data`: a nested array instead of `items` (keys become labels, scalars values); `dotted` splits
+  keys at dots (`zws.kfr.1.sVorname` → zws → kfr → 1 → sVorname); `copyPrefix`/`copySuffix` wrap
+  the full path a leaf copies (e.g. `${` and `}`)
+- `search` (a filter field: matching rows stay with their parents, which open), `searchPlaceholder`
+- `expand`: levels open at first (default 0); `limit`: most rows shown at once (default 500)
+- `maxHeight` (CSS, e.g. `28rem`) before the rows scroll; `copy` (default true); `color`
+- `empty` (or the slot): text when nothing matches
+- Renders a `wire:key` from its data, so a Livewire update with new data replaces the tree
+
+```blade
+<x-fltc::tree :data="$values" dotted copy-prefix="${" copy-suffix="}" search :expand="1" max-height="28rem" />
+```
+
+Hooks: `fltc-tree`, `fltc-tree-search`, `fltc-tree-rows`, `fltc-tree-row`, `fltc-tree-toggle`,
+`fltc-tree-label`, `fltc-tree-count`, `fltc-tree-value`, `fltc-tree-hint`, `fltc-tree-copy`,
+`fltc-tree-empty`, `fltc-tree-more`. Frameless (put it in a card); not styled by the skins.
 
 **Description list** (`x-fltc::description-list`): label → value pairs (`<dl>`).
 - `items`: `label => value`, or `[label, value, icon]` rows; and/or `description-list.item` children
