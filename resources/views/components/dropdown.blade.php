@@ -35,6 +35,16 @@
             st.left = (left - origin.left) + 'px';
             st.top = (top - origin.top) + 'px';
         },
+        // Teleported: the menu's wrapper takes the skin/theme of the region the dropdown
+        // is written in (copied on every open), like x-fltc::modal.
+        syncRegion(el) {
+            for (const attr of ['data-skin', 'data-theme']) {
+                const r = this.$root.closest('[' + attr + ']');
+                const from = r && r !== document.documentElement ? r : null;
+                for (const a of [...el.attributes]) if (a.name === attr || (attr === 'data-theme' && a.name.startsWith('data-theme-'))) el.removeAttribute(a.name);
+                if (from) for (const a of [...from.attributes]) if (a.name === attr || (attr === 'data-theme' && a.name.startsWith('data-theme-'))) el.setAttribute(a.name, a.value);
+            }
+        },
         close(focusTrigger = false) {
             if (! this.open) return;
             this.open = false;
@@ -50,7 +60,7 @@
     x-on:keydown.escape.window="close(true)"
     x-on:scroll.window.capture.passive="place()"
     x-on:resize.window="place()"
-    x-on:click.outside="close()"
+    x-on:click.window="if (open && ! $root.contains($event.target) && ! $refs.menu.contains($event.target)) close()"
     {{ $attributes->class([$classList]) }}
 >
     <div
@@ -64,6 +74,9 @@
         {{ $trigger }}
     </div>
 
+    {{-- Teleported out of overflow and clip-path ancestors. The outer wrapper takes the region's
+         data-skin/data-theme*, the inner one repeats the hooks the skins style the menu through. --}}
+    @if ($teleport)<template x-teleport="body"><div x-effect="open && syncRegion($el)"><div class="fltc-dropdown fltc-color-{{ $color }}">@endif
     <div
         x-ref="menu"
         x-show="open"
@@ -83,4 +96,5 @@
     >
         {{ $slot }}
     </div>
+    @if ($teleport)</div></div></template>@endif
 </div>

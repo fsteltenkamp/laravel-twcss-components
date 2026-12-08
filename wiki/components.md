@@ -52,9 +52,10 @@ such as `resources/css/skin-effects.css` target them:
   `fltc-spoiler-content` / `-overlay` / `-title` for the gate), the info card
   (`fltc-infocard-trigger` / `-preview` / `-card`), the timeline (`fltc-timeline-dot` / `-time` /
   `-title`), the file card (`fltc-file-card-preview` / `-name` / `-meta` / `-actions`) and the
-  upload (`fltc-form-upload-zone` with `data-dragging`, `-prompt`, `-files`). The drawer tab
-  and the tooltip bubble are teleported out of their component, so they repeat the
-  `fltc-color-*` class themselves.
+  upload (`fltc-form-upload-zone` with `data-dragging`, `-prompt`, `-files`). The drawer tab,
+  the tooltip bubble and the dropdown menu are teleported out of their component, so they
+  repeat the `fltc-color-*` class themselves (the dropdown menu inside a
+  `fltc-dropdown fltc-color-*` wrapper).
 
 Class-backed components get them from `Fsteltenkamp\TwcssComponents\View\Component`, the base
 class every component extends; anonymous components add theirs in the view.
@@ -438,10 +439,14 @@ tied to the navbar. Requires Alpine. Closes on an item click, a click outside an
 Arrow Down from the trigger opens it and Arrow Up/Down move between items.
 
 The menu is `position: fixed` and placed against the trigger when it opens and on scroll or
-resize, so it is not clipped by scrolling or `overflow-hidden` ancestors — row actions in an
-`x-fltc::table`/`data-table` work in every row. It stays in the DOM where it is declared
-(`data-theme`/`data-skin` regions apply), flips to the other side when there is not enough
-room and is kept inside the viewport.
+resize; it flips to the other side when there is not enough room and is kept inside the
+viewport. It is teleported to `<body>` (like the modal overlay), so neither scrolling or
+`overflow-hidden` ancestors nor a `clip-path` (the skins' cut corners on tables, cards and boxes)
+can clip it — row actions in an `x-fltc::table`/`data-table` work in every row and every skin.
+The teleported wrapper copies the `data-skin`/`data-theme*` of the region the dropdown is
+written in and repeats the `fltc-dropdown`/`fltc-color-*` hooks. The trigger, the Alpine state
+and the host's attributes stay where the dropdown is written, and Livewire's `wire:click` on
+the items keeps working.
 
 ```blade
 <x-fltc::dropdown align="right">
@@ -463,6 +468,8 @@ room and is kept inside the viewport.
   is no room
 - `width`: `sm` (10rem), `md` (14rem, default), `lg` (18rem), `auto` (fits the content, at
   least the trigger's width)
+- `teleport`: move the menu to `<body>` (default: true). Pass `:teleport="false"` to keep it
+  in place (still `position: fixed`, but a `clip-path` ancestor clips it then)
 
 Slots: `trigger` (required; any button or element — the wrapper handles the click), default
 (items; separate groups with `x-fltc::separator class="my-1"`).

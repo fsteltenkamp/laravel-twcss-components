@@ -13,9 +13,11 @@ use Illuminate\Support\Facades\View as ViewFacade;
  * inherit this theme. Unlike nav.navbar.dropdown it is not tied to the navbar.
  *
  * The menu is position: fixed and placed against the trigger when it opens (and on
- * scroll/resize), so scrolling or overflow-hidden ancestors such as a table wrapper
- * cannot clip it. It stays in the DOM where it is declared, so data-theme/data-skin
- * regions still apply, and flips to the other side when there is no room.
+ * scroll/resize), and flips to the other side when there is no room. It is teleported to
+ * <body> unless `teleport` is false, so neither overflow ancestors (a table wrapper) nor a
+ * clip-path ancestor (skin cut corners on tables and cards) can clip it; the teleported
+ * wrapper repeats the fltc-dropdown / fltc-color-* hooks and copies the data-skin and
+ * data-theme* of the region the dropdown is written in.
  */
 class Dropdown extends Component
 {
@@ -27,6 +29,7 @@ class Dropdown extends Component
         public string $align = 'left',
         public string $position = 'bottom',
         public string $width = 'md',
+        public bool $teleport = true,
     ) {
         // Only the transform origin; the coordinates are set by the view's place().
         $originMap = [

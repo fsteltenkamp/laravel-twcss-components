@@ -852,6 +852,21 @@ it('themes the modal panel and backdrop', function () {
     expect(Blade::render('<x-fltc::modal name="m">x</x-fltc::modal>'))->toContain('border-base-200')->toContain('bg-base-950/50');
 });
 
+it('teleports the dropdown menu to the body with its hooks unless told not to', function () {
+    $html = Blade::render('<x-fltc::dropdown color="rose" id="d1"><x-slot:trigger>Menu</x-slot:trigger><x-fltc::dropdown.item>a</x-fltc::dropdown.item></x-fltc::dropdown>');
+
+    // The trigger and the Alpine scope stay in place; the menu leaves for <body> inside a
+    // wrapper that copies the region's skin/theme and repeats the hooks the skins match on.
+    expect($html)
+        ->toContain('id="d1"')
+        ->toMatch('/<template x-teleport="body"><div x-effect="open && syncRegion\(\$el\)"><div class="fltc-dropdown fltc-color-rose">\s*<div\s+x-ref="menu"/')
+        ->toContain('$refs.menu.contains($event.target)');
+
+    expect(Blade::render('<x-fltc::dropdown :teleport="false"><x-slot:trigger>Menu</x-slot:trigger><x-fltc::dropdown.item>a</x-fltc::dropdown.item></x-fltc::dropdown>'))
+        ->not->toContain('x-teleport')
+        ->toContain('x-ref="menu"');
+});
+
 it('teleports the modal overlay to the body unless told not to', function () {
     $html = Blade::render('<x-fltc::modal name="m" color="rose" id="m1" class="z-[60]" x-on:close="done = true">x</x-fltc::modal>');
 
