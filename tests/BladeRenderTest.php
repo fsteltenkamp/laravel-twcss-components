@@ -1934,3 +1934,54 @@ it('links the stepper panel to the neighbouring steps without host scripts', fun
         ->toContain('Back')->toContain('Next')->toContain('Step 2 / 3: Two')
         ->not->toContain('util.')->not->toContain('submit()')->not->toContain('id="');
 });
+
+it('renders a combobox with its options, the selected label and hidden inputs', function () {
+    \Illuminate\Support\Facades\View::share('errors', new \Illuminate\Support\ViewErrorBag);
+
+    $html = Blade::render('<x-fltc::form.combobox name="item" label="Item" :value="2" :options="[1 => \'Iron\', 2 => [\'label\' => \'Gold\', \'description\' => \'minecraft:gold\']]" />');
+
+    expect($html)
+        ->toContain('role="combobox"')->toContain('role="listbox"')
+        ->toContain('data-label="Iron"')->toContain('data-value="2"')->toContain('minecraft:gold')
+        ->toContain('fltc-form-combobox')->toContain('fltc-dropdown-menu')
+        ->toContain('name="item"')
+        ->toContain('\\u00222\\u0022:\\u0022Gold\\u0022');
+});
+
+it('names a multiple combobox field as a list and keeps labels of values outside the options', function () {
+    \Illuminate\Support\Facades\View::share('errors', new \Illuminate\Support\ViewErrorBag);
+
+    $html = Blade::render('<x-fltc::form.combobox name="players" multiple :value="[\'a\']" :options="[]" :selectedLabels="[\'a\' => \'Alice\']" />');
+
+    expect($html)->toContain('name="players[]"')->toContain('aria-multiselectable="true"')->toContain('\\u0022a\\u0022:\\u0022Alice\\u0022');
+});
+
+it('binds a combobox to Livewire and lets the server search', function () {
+    \Illuminate\Support\Facades\View::share('errors', new \Illuminate\Support\ViewErrorBag);
+
+    $html = Blade::render('<x-fltc::form.combobox model="itemId" search="itemSearch" :options="[]" />');
+
+    expect($html)
+        ->toContain("\$wire.\$entangle('itemId', false)")
+        ->toContain('wire:model.live.debounce.300ms="itemSearch"')
+        ->not->toContain('type="hidden"');
+});
+
+it('renders a tags input with chips bound to its value', function () {
+    \Illuminate\Support\Facades\View::share('errors', new \Illuminate\Support\ViewErrorBag);
+
+    $html = Blade::render('<x-fltc::form.tags name="aliases" label="Aliases" :value="[\'gold\']" :suggestions="[\'ore\']" />');
+
+    expect($html)
+        ->toContain('fltc-form-tags')->toContain('name="aliases[]"')
+        ->toContain('[\\u0022gold\\u0022]')->toContain('<datalist')->toContain('value="ore"');
+});
+
+it('renders a sortable header cell with its direction', function () {
+    $sorted = Blade::render('<x-fltc::table><x-fltc::table.row><x-fltc::table.cell header sortable direction="desc" wire:click="sortBy(\'name\')">Name</x-fltc::table.cell></x-fltc::table.row></x-fltc::table>');
+    $unsorted = Blade::render('<x-fltc::table><x-fltc::table.row><x-fltc::table.cell header sortable>Name</x-fltc::table.cell></x-fltc::table.row></x-fltc::table>');
+
+    expect($sorted)->toContain('aria-sort="descending"')->toContain('fltc-table-cell-sort')->toContain('ph-caret-down')->toContain('wire:click="sortBy(')
+        ->and($unsorted)->toContain('aria-sort="none"')->toContain('ph-caret-up-down')
+        ->and(Blade::render('<x-fltc::table><x-fltc::table.row><x-fltc::table.cell header>Name</x-fltc::table.cell></x-fltc::table.row></x-fltc::table>'))->not->toContain('aria-sort');
+});

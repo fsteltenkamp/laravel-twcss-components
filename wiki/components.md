@@ -748,6 +748,8 @@ Components:
 - `x-fltc::form.input.password`
 - `x-fltc::form.input.file`
 - `x-fltc::form.input.select`
+- `x-fltc::form.combobox`
+- `x-fltc::form.tags`
 - `x-fltc::form.textarea`
 - `x-fltc::form.checkbox`
 - `x-fltc::form.radio`
@@ -798,6 +800,57 @@ Common props:
     <x-fltc::button icon="funnel">Filter</x-fltc::button>
 </div>
 ```
+
+**Combobox** (`x-fltc::form.combobox`): a select with a search field, for long lists (items,
+players, permissions). One value, or several with `multiple`, shown as removable chips. It
+filters its options in the browser; with `search` the typed text goes to a Livewire property
+instead, so the component can query the database and pass the matching page as `options`.
+
+```blade
+{{-- Small list, filtered in the browser --}}
+<x-fltc::form.combobox model="serverIds" multiple :options="$servers->pluck('name', 'id')" label="Servers" placeholder="All servers" />
+
+{{-- Large list, searched on the server --}}
+<x-fltc::form.combobox model="itemId" search="itemSearch" :options="$this->itemOptions" :selectedLabels="$this->selectedItemLabel" label="Item" clearable />
+```
+
+- `options`: value => label, or value => `['label' => …, 'description' => …]` (a second, muted
+  line, also searched)
+- `model` / `live`: the Livewire property holding the value (an array with `multiple`);
+  without `model`, `name` submits it (`name[]` with `multiple`) and `value` sets it
+- `multiple`: several values as chips; Backspace in the empty search removes the last one
+- `search`: Livewire property for a server-side search (`wire:model.live.debounce`, `debounce`
+  default `300ms`); the browser then shows `options` as they come
+- `selectedLabels`: value => label for selected values that are not in `options` (with a
+  server search the current page rarely contains them)
+- `clearable`: an × that empties the value
+- `placeholder`, `searchPlaceholder` (default: translated `Search…`), `emptyText` (default:
+  translated `No results`)
+- `id`, `name`, `label`, `note`, `required`, `disabled`, `icon`, `iconVariant`, `size`, `color`,
+  `inline`, `wrapperClass`, `error`, `errorIcon`, `noteToggle` and the `aside` slot as for the
+  inputs above
+- Values are matched as strings, so an integer id and its string form select the same option.
+  The list is teleported to `<body>` and placed like `x-fltc::dropdown` (skins style it through
+  `fltc-dropdown-menu` / `fltc-dropdown-item`). Requires Alpine; `model` requires Livewire.
+- Hooks: `fltc-form-combobox` (the control), `fltc-form-combobox-chip`, `fltc-form-combobox-menu`,
+  `fltc-form-combobox-option`, `fltc-form-combobox-empty`
+
+**Tags** (`x-fltc::form.tags`): a list of short strings (tags, aliases, ids) in one field.
+Enter, a comma or leaving the field adds the typed text (comma-separated text adds several);
+Backspace in the empty field removes the last chip.
+
+```blade
+<x-fltc::form.tags model="aliases" label="Aliases" :suggestions="$knownAliases" mono />
+```
+
+- `model` / `live`: a Livewire array property; without `model`, `name` submits `name[]` and
+  `value` sets the initial list
+- `suggestions`: values the browser offers while typing (a `<datalist>`), a list or value => label
+- `unique`: ignore a tag that is already there (default: true); `mono`: monospace text
+- `id`, `name`, `label`, `note`, `placeholder`, `required`, `disabled`, `icon`, `iconVariant`,
+  `size`, `color`, `inline`, `wrapperClass`, `error`, `errorIcon`, `noteToggle` and the `aside`
+  slot as for the inputs above
+- Hooks: `fltc-form-tags` (the control), `fltc-form-tags-chip`
 
 **Field** (`x-fltc::form.field`): label, note and validation error around any control. The
 library's inputs render their own field through it, so use it for custom controls (a colour
@@ -1126,6 +1179,16 @@ Table props:
 - `floating`: switches to the "floating row" variant — rows are separated by vertical spacing and rendered as themed rounded pills with no cell borders, instead of the default collapsed/bordered grid. Same `color`, `hover`, and child markup (`x-fltc::table.head/row/cell`) apply; `striped`, `bordered`, and `radius` are ignored in this mode (the outer radius is replaced by per-row pill rounding). The variant is computed entirely in `Table.php` and propagated to the section children through the existing `@aware` keys, so no separate floating components exist.
 
 Use `x-fltc::table.cell` as `th` for headers and as `td` for data cells. Keep row actions inside cells rather than building separate mini-layouts.
+
+Sortable columns: a header cell with `sortable` shows a sort button with the current
+`direction` (`asc`, `desc`, or empty for unsorted) and sets `aria-sort`. Sorting is the host's
+job: put the `wire:click` on the cell.
+
+```blade
+<x-fltc::table.cell header sortable :direction="$sortBy === 'name' ? $sortDirection : ''" wire:click="sort('name')">Name</x-fltc::table.cell>
+```
+
+Hook: `fltc-table-cell-sort` (the button).
 
 Row props (`x-fltc::table.row`): `href` makes the whole row a link — a click anywhere except on
 the row's own links, buttons and fields (or after selecting text) follows it, Ctrl/⌘/Shift-click

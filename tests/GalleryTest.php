@@ -285,6 +285,13 @@ request id 7f3a9c</x-slot:details>
     <option value="us">United States</option>
 </x-fltc::form.input.select>'],
             ],
+            'Combobox' => [
+                ['single, searchable', '<x-fltc::form.combobox color="base" label="Item" placeholder="Choose an item…" :value="2" :options="[1 => \'Iron ingot\', 2 => \'Gold ingot\', 3 => [\'label\' => \'Diamond\', \'description\' => \'minecraft:diamond\']]" clearable wrapperClass="max-w-sm" />'],
+                ['multiple', '<x-fltc::form.combobox color="primary" label="Servers" placeholder="All servers" multiple :value="[\'eu-1\', \'eu-2\']" :options="[\'eu-1\' => \'EU-1\', \'eu-2\' => \'EU-2\', \'eu-b-1\' => \'EU-B-1\']" wrapperClass="max-w-sm" />'],
+            ],
+            'Tags input' => [
+                ['default', '<x-fltc::form.tags color="base" label="Aliases" placeholder="Add an alias…" :value="[\'gold\', \'ingot\']" :suggestions="[\'metal\', \'ore\']" wrapperClass="max-w-sm" />'],
+            ],
             'Number input' => [
                 ['min / max / step', '<x-fltc::form.input.number color="base" label="Quantity" min="0" max="10" step="1" value="3" icon="hash" class="max-w-sm" />'],
             ],

@@ -903,6 +903,8 @@ body[data-skin="neon"]::after {
 .fltc-form-input-email:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]),
 .fltc-form-input-password:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]),
 .fltc-form-input-select:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]),
+.fltc-form-combobox:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]),
+.fltc-form-tags:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]),
 .fltc-form-input-datetime:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]),
 .fltc-form-textarea:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]),
 .fltc-form-input-number:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]),
@@ -995,6 +997,8 @@ div.fltc-spoiler:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin=
 .fltc-form-input-email:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]):focus,
 .fltc-form-input-password:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]):focus,
 .fltc-form-input-select:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]):focus,
+.fltc-form-combobox:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]):focus,
+.fltc-form-tags:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]):focus,
 .fltc-form-input-datetime:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]):focus,
 .fltc-form-input-number:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]):focus,
 .fltc-form-input-date:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin="gothic"]) [class*="fltc-color-"]):focus,
@@ -1116,7 +1120,7 @@ div.fltc-spoiler:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin=
    layer just inside the cut. On focus the line turns pink and glows inward (an outer
    glow would be clipped). Add the class `fltc-corner-tick` to an input to fill the
    corner with a solid tick instead of cutting it. */
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"]) {
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"]) {
     --fltc-line: var(--fltc-fx-text);
     --fltc-line-alpha: 0.5;
     border: 1px solid rgb(var(--fltc-line) / var(--fltc-line-alpha));
@@ -1132,22 +1136,22 @@ div.fltc-spoiler:is(:is([data-skin="neon"], [data-skin="parchment"], [data-skin=
     box-shadow: none;
     transition: border-color 0.15s, box-shadow 0.15s;
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"]).fltc-corner-tick {
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"]).fltc-corner-tick {
     clip-path: none;
     background-image: linear-gradient(135deg, transparent calc(100% - 8px), rgb(var(--fltc-line)) calc(100% - 8px));
     background-size: auto;
     background-origin: padding-box;
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"])::placeholder {
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"])::placeholder {
     color: rgb(var(--fltc-fx-text) / 0.4);
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"]):focus {
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"]):focus {
     --fltc-line: var(--fltc-fx-accent);
     --fltc-line-alpha: 1;
     box-shadow: inset 0 0 10px rgb(var(--fltc-line) / 0.3);
     outline: none;
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"])[aria-invalid="true"] {
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="neon"] [class*="fltc-color-"])[aria-invalid="true"] {
     --fltc-line: var(--fltc-fx-danger);
     --fltc-line-alpha: 1;
 }
@@ -2373,7 +2377,7 @@ body[data-skin="parchment"]::after {
 /* ---- parchment fields ----
    Paper-tinted with a hairline frame and an inked underline that turns to the accent
    on focus; placeholders are italic. */
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="parchment"] [class*="fltc-color-"]),
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="parchment"] [class*="fltc-color-"]),
 .fltc-form-otp:is([data-skin="parchment"] [class*="fltc-color-"]) .fltc-form-otp-box {
     border-color: rgb(var(--fltc-fx-text) / 0.3);
     border-bottom-color: rgb(var(--fltc-fx-text) / 0.65);
@@ -2381,18 +2385,18 @@ body[data-skin="parchment"]::after {
     color: rgb(var(--fltc-fx-text));
     box-shadow: inset 0 1px 3px rgb(var(--fltc-fx-text) / 0.12);
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="parchment"] [class*="fltc-color-"]):focus,
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="parchment"] [class*="fltc-color-"]):focus,
 .fltc-form-otp:is([data-skin="parchment"] [class*="fltc-color-"]) .fltc-form-otp-box:focus {
     border-color: rgb(var(--fltc-fx-accent) / 0.6);
     border-bottom-color: rgb(var(--fltc-fx-accent));
     box-shadow: inset 0 -1px 0 rgb(var(--fltc-fx-accent)), 0 0 0 3px rgb(var(--fltc-fx-accent) / 0.15);
     outline: none;
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="parchment"] [class*="fltc-color-"])::placeholder {
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="parchment"] [class*="fltc-color-"])::placeholder {
     font-style: italic;
     color: rgb(var(--fltc-fx-text) / 0.45);
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="parchment"] [class*="fltc-color-"])[aria-invalid="true"] {
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="parchment"] [class*="fltc-color-"])[aria-invalid="true"] {
     border-color: rgb(var(--fltc-fx-danger) / 0.6);
     border-bottom-color: rgb(var(--fltc-fx-danger));
 }
@@ -2930,7 +2934,7 @@ body[data-skin="gothic"]::before {
 /* ---- gothic fields ----
    Recessed into the stone: an inner shadow, a square frame that the accent rims on
    focus. */
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="gothic"] [class*="fltc-color-"]),
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="gothic"] [class*="fltc-color-"]),
 .fltc-form-otp:is([data-skin="gothic"] [class*="fltc-color-"]) .fltc-form-otp-box {
     border-color: rgb(var(--fltc-fx-text) / 0.5);
     border-radius: 0;
@@ -2938,16 +2942,16 @@ body[data-skin="gothic"]::before {
     color: rgb(var(--fltc-fx-text));
     box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25);
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="gothic"] [class*="fltc-color-"]):focus,
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="gothic"] [class*="fltc-color-"]):focus,
 .fltc-form-otp:is([data-skin="gothic"] [class*="fltc-color-"]) .fltc-form-otp-box:focus {
     border-color: rgb(var(--fltc-fx-accent));
     box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25), 0 0 0 1px rgb(var(--fltc-fx-accent));
     outline: none;
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="gothic"] [class*="fltc-color-"])::placeholder {
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="gothic"] [class*="fltc-color-"])::placeholder {
     color: rgb(var(--fltc-fx-text) / 0.45);
 }
-:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-textarea):is([data-skin="gothic"] [class*="fltc-color-"])[aria-invalid="true"] {
+:is(.fltc-form-input-text, .fltc-form-input-email, .fltc-form-input-password, .fltc-form-input-number, .fltc-form-input-date, .fltc-form-input-time, .fltc-form-input-datetime, .fltc-form-input-file, .fltc-form-input-select, .fltc-form-combobox, .fltc-form-tags, .fltc-form-textarea):is([data-skin="gothic"] [class*="fltc-color-"])[aria-invalid="true"] {
     border-color: rgb(var(--fltc-fx-danger));
     box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25), 0 0 0 1px rgb(var(--fltc-fx-danger));
 }

@@ -35,8 +35,16 @@
         $cellClasses,
         $cellBorderClasses,
         $nowrapClasses,
-    ]) }}>
-        {{ $slot }}
+        'cursor-pointer select-none' => $sortable,
+    ]) }}@if ($sortable) aria-sort="{{ $ariaSort() }}"@endif>
+        @if ($sortable)
+            <button type="button" class="fltc-table-cell-sort inline-flex cursor-pointer items-center gap-1 uppercase tracking-wider focus:outline-none focus-visible:underline {{ $numeric ? 'flex-row-reverse' : '' }}">
+                <span>{{ $slot }}</span>
+                <x-fltc::icon :name="$sortIcon()" class="{{ $direction === '' ? 'opacity-40' : '' }}" />
+            </button>
+        @else
+            {{ $slot }}
+        @endif
     </th>
 @else
     <td {{ $attributes->class([
