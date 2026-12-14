@@ -40,7 +40,8 @@ such as `resources/css/skin-effects.css` target them:
   summary (`fltc-nav-pagination-summary`) and the radio (`fltc-form-radio` on the `<input>`,
   `fltc-form-radio-label`, `fltc-form-radio-group-legend`), the segmented control
   (`fltc-segmented-option` with `aria-pressed`), chips (`fltc-badge-count` / `-remove`), the
-  progress bar (`fltc-progress-track` / `-fill` / `-label` / `-value` / `-legend`), the empty
+  progress bar (`fltc-progress-track` / `-fill` / `-label` / `-value` / `-legend`), the
+  sparkline (`fltc-sparkline-line` / `-baseline` / `-threshold` / `-marker`), the empty
   state (`fltc-empty-icon` / `-title` / `-text` / `-actions`), the message box
   (`fltc-messagebox-title` / `-details` / `-actions`), fields and sections
   (`fltc-form-field-note`, `fltc-form-section-title` / `-hint`), star ratings
@@ -1291,6 +1292,7 @@ Components:
 
 - `x-fltc::badge.cloud`
 - `x-fltc::progress` (+ `x-fltc::progress.segment`)
+- `x-fltc::sparkline`
 - `x-fltc::rating`
 - `x-fltc::status`
 - `x-fltc::empty`
@@ -1363,6 +1365,22 @@ accessible group name.
 - `variant="meter"`: label plus "used / limit" (with `unit`) above the bar; the fill turns
   `warningColor` (default amber) from `threshold` (fraction of max, default 0.8) and
   `dangerColor` (default red) at the limit and above
+
+**Sparkline** (`x-fltc::sparkline`): a small line chart of evenly spaced values, stretched to
+its container (`role="img"`).
+
+```blade
+<x-fltc::sparkline color="primary" label="TPS" :values="$tps" :titles="$times" :threshold="18" below :max="20" />
+```
+
+- `values`: numbers oldest first; `null` leaves a gap in the line
+- `titles`: hover text per value (same order; default the value)
+- `threshold`: dashed line in `dangerColor` (default danger); the latest-value dot turns
+  `dangerColor` when past it (`below`: values under it are the problem)
+- `min` (default 0) and `max` (top of the scale at least; default the highest value or threshold)
+- `label` / `summary`: accessible name (`summary` wins, e.g. "TPS over 30 min: 17.9–20")
+- `color` (role or palette, default base), `size` (`sm`, `md`, `lg`: height 6 / 8 / 12)
+- Part hooks: `fltc-sparkline-line` / `-baseline` / `-threshold` / `-marker` / `-column`
 
 **Star rating** (`x-fltc::rating`): read-only stars, rounded to half stars. `value`, `max`
 (default 5), `size` (`sm`, `md`, `lg`), `showValue` (the number after the stars), `color` (role or

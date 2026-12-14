@@ -1822,6 +1822,15 @@ label.fltc-badge:is([data-skin="neon"] [class*="fltc-color-"]):has(:focus-visibl
     letter-spacing: 0.08em;
 }
 
+/* ---- neon sparklines ----
+   The line is a lit tube: it and the latest-value dot glow in their own colour. */
+.fltc-sparkline:is([data-skin="neon"] [class*="fltc-color-"]) :is(.fltc-sparkline-line, .fltc-sparkline-marker) {
+    filter: drop-shadow(0 0 3px currentColor);
+}
+.fltc-sparkline:is([data-skin="neon"] [class*="fltc-color-"]) .fltc-sparkline-baseline {
+    color: rgb(var(--fltc-fx-text) / 0.4);
+}
+
 /* ---- neon empty state ---- */
 .fltc-empty:is([data-skin="neon"] [class*="fltc-color-"]) {
     border-color: rgb(var(--fltc-fx-text) / 0.35);
@@ -2474,6 +2483,13 @@ body[data-skin="parchment"]::after {
     font-style: italic;
     letter-spacing: 0;
 }
+/* Sparklines are drawn in ink on a ruled line. */
+.fltc-sparkline:is([data-skin="parchment"] [class*="fltc-color-"]) .fltc-sparkline-line {
+    opacity: 0.85;
+}
+.fltc-sparkline:is([data-skin="parchment"] [class*="fltc-color-"]) .fltc-sparkline-baseline {
+    color: rgb(var(--fltc-fx-text) / 0.35);
+}
 .fltc-form-upload:is([data-skin="parchment"] [class*="fltc-color-"]) .fltc-form-upload-zone {
     border-color: rgb(var(--fltc-fx-text) / 0.4);
     background: rgb(var(--fltc-fx-ink) / 0.4);
@@ -3069,6 +3085,14 @@ body[data-skin="gothic"]::before {
     border-radius: 0;
     background: rgb(var(--fltc-fx-ink) / 0.6);
     box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.3);
+}
+/* Sparklines sit on a heavy rail; the latest value is a rivet. */
+.fltc-sparkline:is([data-skin="gothic"] [class*="fltc-color-"]) .fltc-sparkline-baseline {
+    color: rgb(var(--fltc-fx-text) / 0.45);
+    stroke-width: 2px;
+}
+.fltc-sparkline:is([data-skin="gothic"] [class*="fltc-color-"]) .fltc-sparkline-marker {
+    stroke-linecap: square;
 }
 /* Fills are plates riveted together: a bevel and a seam every 20px. */
 .fltc-form-checklist:is([data-skin="gothic"] [class*="fltc-color-"]) .fltc-form-checklist-fill,

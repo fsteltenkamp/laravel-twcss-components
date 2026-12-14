@@ -1023,6 +1023,29 @@ it('passes the chip cloud theme to its chips', function () {
         ->toMatch('/fltc-badge fltc-color-base[^>]*>\s*after/');
 });
 
+it('renders a sparkline with gaps, a threshold and hover titles', function () {
+    $html = Blade::render('<x-fltc::sparkline color="primary" label="TPS" :values="[20, null, 18, 17]" :titles="[\'a\', \'b\', \'c\', \'d\']" :threshold="18" below :max="20" />');
+
+    expect($html)
+        ->toContain('fltc-sparkline')
+        ->toContain('role="img"')
+        ->toContain('aria-label="TPS"')
+        ->toContain('stroke-dasharray="3 3"')
+        ->toContain('<title>a</title>')
+        ->toContain('<title>d</title>')
+        ->not->toContain('<title>b</title>')
+        ->toMatch('/d="M30 3h0M150 [\d.]+L210 [\d.]+"/')
+        ->toMatch('/fltc-sparkline-marker[^"]*text-danger-500/');
+});
+
+it('renders an empty sparkline without a line', function () {
+    $html = Blade::render('<x-fltc::sparkline label="Players" :values="[null, null]" summary="No data yet" />');
+
+    expect($html)
+        ->toContain('aria-label="No data yet"')
+        ->not->toContain('fltc-sparkline-line');
+});
+
 it('renders a single progress bar', function () {
     $html = Blade::render('<x-fltc::progress :value="30" :max="120" color="rose" label="Upload" showValue />');
 

@@ -126,6 +126,12 @@ function galleryGroups(): array
     <span x-data="{ shown: true }" x-show="shown" x-on:badge-remove="shown = false"><x-fltc::badge color="primary" removable value="beta">beta</x-fltc::badge></span>
 </div>'],
             ],
+            'Sparkline' => [
+                ['values with a gap and a threshold', '<div class="grid max-w-md gap-4">
+    <x-fltc::sparkline color="primary" label="TPS" :values="[20, 19.8, 20, 19.5, null, null, 18.2, 17.9, 19.1, 20, 19.9, 20]" :threshold="18" below :max="20" />
+    <x-fltc::sparkline color="primary" label="Memory" size="lg" :values="[2.1, 2.4, 2.8, 3.1, 3.6, 3.9, 4.4, 4.7]" :threshold="4.5" :max="5" />
+</div>'],
+            ],
             'Progress' => [
                 ['single bar', '<x-fltc::progress color="primary" :value="64" label="Chapter 4 of 7" showValue class="max-w-md" />'],
                 ['split with legend', '<x-fltc::progress :max="40" legend class="max-w-md">
